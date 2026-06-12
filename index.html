@@ -29,7 +29,6 @@
             transition: background 0.3s, color 0.3s;
         }
 
-        /* شريط الخبر العلوي */
         .news-ticker {
             background: var(--primary); padding: 10px; overflow: hidden; white-space: nowrap;
             font-weight: bold; border-bottom: 2px solid var(--secondary); position: fixed; top: 0; width: 100%; z-index: 1000;
@@ -37,7 +36,6 @@
         .ticker-text { display: inline-block; animation: scroll 25s linear infinite; }
         @keyframes scroll { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 
-        /* شريط معلومات المستخدم العلوي */
         .user-bar {
             position: fixed; top: 45px; right: 0; left: 0; background: rgba(0,0,0,0.85); 
             padding: 8px 20px; display: none; justify-content: space-between; align-items: center; 
@@ -45,7 +43,6 @@
         }
         [data-theme="light"] .user-bar { background: rgba(255,255,255,0.9); border-bottom: 1px solid rgba(0,0,0,0.1); }
 
-        /* التحكم العلوي للمظهر */
         .top-controls {
             position: fixed; top: 90px; left: 20px; z-index: 997; display: flex; gap: 10px; align-items: center;
         }
@@ -53,10 +50,8 @@
             background: var(--secondary); color: black; border: none; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
         }
 
-        /* تنسيق الصفحات */
         .page-section { display: none; padding: 140px 20px 40px; text-align: center; min-height: 100vh; flex-direction: column; align-items: center; box-sizing: border-box; }
 
-        /* نافذة تسجيل الدخول */
         .auth-container {
             background: var(--dark-card); padding: 35px; border-radius: 25px; border: 2px solid var(--primary);
             width: 100%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-top: 40px;
@@ -77,7 +72,6 @@
         [data-theme="light"] .btn-nav { background: rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.1); }
         .btn-nav:hover { background: var(--primary); color: white; transform: translateY(-3px); }
 
-        /* نظام كروت الألعاب المطور والبحث */
         .search-wrapper { width: 100%; max-width: 600px; margin-bottom: 25px; }
         .search-input {
             width: 100%; padding: 15px 20px; border-radius: 30px; border: 2px solid var(--primary); background: rgba(0,0,0,0.6); color: white; font-size: 1rem; box-sizing: border-box; outline: none;
@@ -249,8 +243,7 @@
 
     <script>
         const ADMIN_PASS = "muhanad2026";
-        const SITE_URL = "https://hsabfryfyr942-ops.github.io/Muhanad-game-play--/";
-
+       const SITE_URL = "https://hsabfryfyr942-ops.github.io/muhanad2010/";
         const games = [
             { id: 'ff', name: 'Free Fire', link: 'https://ff.garena.com/', desc: 'أقوى مواجهات الباتل رويال التكتيكية السريعة على الهواتف الذكية.', tips: 'اضبط الحساسية العامة (General) على 200 كاملة لسرعة الالتفاف والالتفات الخاطف.', type: 'free', img: 'Free Fire.jpg' },
             { id: 'pubg', name: 'PUBG Mobile', link: 'https://www.pubgmobile.com/', desc: 'المواجهات الواقعية الأشهر عالمياً لقتال البقاء الحربي.', tips: 'فعّل ميزة الجيروسكوب بالكامل (Always On) وتحكم في ارتداد الأسلحة عبر إمالة الهاتف.', type: 'free', img: 'ببجي.jpg' },
