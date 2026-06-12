@@ -172,6 +172,7 @@
             <button class="btn-nav" onclick="showSection('tips-page')">🔥 نصائح الاحتراف</button>
             <button class="btn-nav" onclick="showSection('about-page')">ℹ️ من نحن</button>
             <button class="btn-nav" onclick="showSection('contact-page')">📸 تواصل معنا</button>
+            <button class="btn-nav" onclick="showSection('problems-page')" style="background:#e74c3c;color:white;">📍 المشاكل وتحديد الموقع</button>
             <button class="btn-nav" onclick="triggerShare()" style="background: #0077ff; color: white;">🔗 مشاركة الموقع</button>
             <button class="btn-nav" onclick="showSection('admin-page')" style="border-color: var(--secondary); opacity: 0.7;">⚙️ الإدارة</button>
         </div>
@@ -213,6 +214,18 @@
             <h2 style="color: #E1306C;">تواصل معنا</h2>
             <p>يمكنك مراسلتنا عبر البريد الإلكتروني أو منصة أنستقرام لأي اقتراح أو تعاون:</p>
             <p style="font-weight: bold; color: var(--secondary);">hsabfryfyr942@gmail.com <img src="انستقرام.jpg" alt="انستقرام" style="width: 50px; height: 50px; margin-left: 10px;"></p>
+        </div>
+        <button class="back-btn" onclick="showSection('home-page')">العودة للرئيسية</button>
+    </div>
+
+    <div id="problems-page" class="page-section">
+        <div class="card" style="max-width:600px;width:100%;">
+            <h2 style="color:#e74c3c;">📍 نظام الإبلاغ عن المشاكل</h2>
+            <textarea id="problem-text" class="admin-input" placeholder="اكتب المشكلة هنا..." style="height:120px;"></textarea>
+            <p id="gps-result">لم يتم تحديد الموقع</p>
+            <button class="btn-nav" onclick="getGPS()" style="background:#3498db;color:white;width:100%;">تحديد موقعي GPS 📍</button>
+            <button class="btn-nav" onclick="saveProblem()" style="background:#2ecc71;color:black;width:100%;margin-top:10px;">إرسال المشكلة ✅</button>
+            <div id="problems-list" style="margin-top:20px;"></div>
         </div>
         <button class="back-btn" onclick="showSection('home-page')">العودة للرئيسية</button>
     </div>
@@ -524,10 +537,37 @@
             renderContent();
         }
 
+let currentGPS=null;
+function getGPS(){
+ if(!navigator.geolocation){alert("جهازك لا يدعم GPS");return;}
+ document.getElementById("gps-result").innerText="جاري تحديد الموقع...";
+ navigator.geolocation.getCurrentPosition(function(position){
+ let lat=position.coords.latitude; let lon=position.coords.longitude;
+ currentGPS={lat:lat,lon:lon};
+ document.getElementById("gps-result").innerHTML=`تم تحديد الموقع ✅<br>خط العرض: ${lat}<br>خط الطول: ${lon}<br><a target="_blank" href="https://www.google.com/maps?q=${lat},${lon}">فتح في خرائط Google 🗺️</a>`;
+ },function(){alert("لم يتم السماح بتحديد الموقع");});
+}
+function saveProblem(){
+ let text=document.getElementById("problem-text").value.trim();
+ if(!text){alert("اكتب المشكلة أولاً");return;}
+ let problems=JSON.parse(localStorage.getItem("user_problems"))||[];
+ problems.push({problem:text,location:currentGPS,date:new Date().toLocaleString()});
+ localStorage.setItem("user_problems",JSON.stringify(problems));
+ alert("تم إرسال المشكلة بنجاح ✅");
+ document.getElementById("problem-text").value="";
+ loadProblems();
+}
+function loadProblems(){
+ let list=document.getElementById("problems-list"); if(!list)return;
+ let problems=JSON.parse(localStorage.getItem("user_problems"))||[];
+ list.innerHTML=problems.map(p=>`<div class="card"><h4>📌 مشكلة</h4><p>${p.problem}</p><small>${p.date}</small>${p.location?`<br><a target="_blank" href="https://www.google.com/maps?q=${p.location.lat},${p.location.lon}">عرض الموقع 🗺️</a>`:""}</div>`).join("");
+}
+
         window.onload = () => {
             // يبدأ الموقع دائماً بعرض شاشة تسجيل الدخول حماية لبيانات المستخدم
             document.getElementById('auth-screen').style.display = 'flex';
             renderContent();
+            loadProblems();
         };
     </script>
 </body>
